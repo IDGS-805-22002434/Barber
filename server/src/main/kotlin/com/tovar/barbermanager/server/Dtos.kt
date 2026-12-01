@@ -167,3 +167,13 @@ data class NotificacionDto(
     val estado: String,
     val creadaEn: String
 )
+
+// ---------------------------------------------------------------- registro de actividad
+
+@Serializable
+data class RegistroLogRequest(
+    val componente: String = "APP",
+    val evento: String = "",
+    val resultado: String = "OK",
+    val detalle: String = ""
+)

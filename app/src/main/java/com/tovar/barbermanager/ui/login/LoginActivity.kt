@@ -1,5 +1,6 @@
 package com.tovar.barbermanager.ui.login
 
+import com.tovar.barbermanager.data.ActivityLogger
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -142,9 +143,11 @@ class LoginActivity : AppCompatActivity() {
                 }) {
                     is LoginResult.Success -> {
                         session.saveSession(result.user, binding.rememberCheck.isChecked, result.token)
+                        ActivityLogger.log("SESION", "Inició sesión el usuario ${result.user.email}")
                         openHome(result.user.email)
                     }
                     LoginResult.InvalidCredentials -> {
+                        ActivityLogger.log("SESION", "Intento fallido de inicio de sesión del usuario $email", "ERROR", "Credenciales inválidas")
                         setLoading(false)
                         showMessage(R.string.error_login_invalid)
                     }

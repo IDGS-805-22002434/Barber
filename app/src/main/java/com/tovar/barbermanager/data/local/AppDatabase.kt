@@ -1,5 +1,8 @@
 package com.tovar.barbermanager.data.local
 
+import java.util.concurrent.Executors
+import com.tovar.barbermanager.data.ActivityLogger
+import com.tovar.barbermanager.data.SessionManager
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
@@ -267,6 +270,11 @@ abstract class AppDatabase : RoomDatabase() {
             Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME)
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_4, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
                 .fallbackToDestructiveMigration()
+                .setQueryCallback({ sql, _ ->
+                    // Registro de actividad: "Se agregó una especialidad (usuario: ...)", sin valores.
+                    ActivityLogger.describirEscritura(sql, SessionManager(context).currentEmail)
+                        ?.let { ActivityLogger.log("BD", it) }
+                }, Executors.newSingleThreadExecutor())
                 .build()
 
         /**

@@ -1,0 +1,18 @@
+
+===== app: gradlew.bat :app:cleanTestDebugUnitTest :app:testDebugUnitTest --continue =====
+ 
+ERROR: JAVA_HOME is set to an invalid directory: C:\Program Files\BellSoft\LibericaJDK-17\ 
+ 
+Please set the JAVA_HOME variable in your environment to match the 
+location of your Java installation. 
+
+(codigo de salida: 1)
+
+===== servidor: gradlew.bat -p server cleanTest test --continue =====
+ 
+ERROR: JAVA_HOME is set to an invalid directory: C:\Program Files\BellSoft\LibericaJDK-17\ 
+ 
+Please set the JAVA_HOME variable in your environment to match the 
+location of your Java installation. 
+
+(codigo de salida: 1)

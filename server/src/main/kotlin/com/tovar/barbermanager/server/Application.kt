@@ -23,12 +23,14 @@ fun main() {
     val config = Config.fromEnv()
     Db.init(config)
     seedAdmin(config)
+    ActivityLog.registrar("servidor", "SISTEMA", "Se inició el servidor en el puerto ${config.port}", "OK", "Registro en ${ActivityLog.archivoActual().path}")
     embeddedServer(Netty, port = config.port, host = "0.0.0.0") {
         module(config)
     }.start(wait = true)
 }
 
 fun Application.module(config: Config) {
+    install(RegistroActividad)
     install(ContentNegotiation) {
         json(Json { ignoreUnknownKeys = true; encodeDefaults = true })
     }
@@ -39,19 +41,24 @@ fun Application.module(config: Config) {
     }
     install(StatusPages) {
         exception<ApiException> { call, cause ->
+            call.registrarMotivo(cause.message ?: "Error")
             call.respond(cause.status, ApiError(cause.message ?: "Error"))
         }
         exception<SerializationException> { call, _ ->
+            call.registrarMotivo("Cuerpo JSON inválido")
             call.respond(HttpStatusCode.BadRequest, ApiError("Cuerpo JSON inválido."))
         }
         exception<JsonConvertException> { call, _ ->
+            call.registrarMotivo("Cuerpo JSON inválido")
             call.respond(HttpStatusCode.BadRequest, ApiError("Cuerpo JSON inválido."))
         }
         exception<ContentTransformationException> { call, _ ->
+            call.registrarMotivo("Cuerpo de petición inválido")
             call.respond(HttpStatusCode.BadRequest, ApiError("Cuerpo de petición inválido."))
         }
         exception<Throwable> { call, cause ->
             call.application.log.error("Error no controlado", cause)
+            call.registrarMotivo("Error interno del servidor")
             call.respond(HttpStatusCode.InternalServerError, ApiError("Error interno del servidor."))
         }
     }
@@ -73,4 +80,5 @@ private fun seedAdmin(config: Config) {
         rol = "ADMINISTRADOR"
     )
     println("Cuenta administradora creada: ${config.adminEmail}")
+    ActivityLog.registrar("servidor", "SISTEMA", "Se creó la cuenta administradora inicial (usuario: ${config.adminEmail.trim().lowercase()})")
 }

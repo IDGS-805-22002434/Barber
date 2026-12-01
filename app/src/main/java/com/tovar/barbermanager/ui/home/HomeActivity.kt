@@ -1,5 +1,6 @@
 package com.tovar.barbermanager.ui.home
 
+import com.tovar.barbermanager.data.ActivityLogger
 import android.Manifest
 import android.content.Intent
 import android.graphics.Color
@@ -115,6 +116,13 @@ class HomeActivity : AppCompatActivity() {
         }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
+            val pantalla = runCatching { resources.getResourceEntryName(destination.id) }
+                .getOrDefault(destination.id.toString())
+            ActivityLogger.log(
+                "NAVEGACION",
+                "Abrió la pantalla ${ActivityLogger.nombrePantalla(pantalla)} " +
+                    ActivityLogger.etiquetaUsuario(session.currentEmail)
+            )
             val itemId = when (destination.id) {
                 R.id.appointmentsFragment, R.id.bookingFragment, R.id.receiptFragment ->
                     R.id.nav_appointments

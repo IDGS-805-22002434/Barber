@@ -18,6 +18,7 @@ local.properties
 .gradle/
 **/build/
 *.log
+!docs/logs/*.log
 build_errors.txt
 test_results.txt
 server_test.txt

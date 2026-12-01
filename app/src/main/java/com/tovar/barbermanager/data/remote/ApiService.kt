@@ -30,6 +30,10 @@ interface ApiService {
     @POST("api/dispositivos/baja")
     suspend fun bajaDispositivo(@Body body: DispositivoRequest): MensajeResponse
 
+    /** Envía un evento de la app al registro único del servidor (docs/logs/registro_completo.txt). */
+    @POST("api/registro")
+    suspend fun registrarLog(@Body body: RegistroLogRequest): MensajeResponse
+
     @GET("api/servicios")
     suspend fun servicios(): List<ServicioDto>
 

@@ -1,5 +1,6 @@
 package com.tovar.barbermanager.ui.home
 
+import com.tovar.barbermanager.data.ActivityLogger
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -235,6 +236,7 @@ class HomeFragment : Fragment() {
     private fun finishSession() {
         val appContext = requireContext().applicationContext
         val email = session.currentEmail
+        ActivityLogger.log("SESION", "Cerró sesión el usuario ${email.orEmpty()}")
         val activity = requireActivity()
         viewLifecycleOwner.lifecycleScope.launch {
             if (!email.isNullOrBlank()) {

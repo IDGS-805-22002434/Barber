@@ -42,6 +42,7 @@ private fun ApplicationCall.requireUser(config: Config): AuthUser {
         ?: throw unauthorized("La sesión expiró o no es válida; vuelve a iniciar sesión.")
     val usuario = Repository.usuarioPorId(userId) ?: throw unauthorized("La cuenta ya no existe.")
     if (!usuario.activo) throw ApiException(HttpStatusCode.Forbidden, "La cuenta está desactivada.")
+    identificarUsuario(usuario.correo)
     return AuthUser(usuario.id, usuario.rol)
 }
 
@@ -66,6 +67,7 @@ fun Route.apiRoutes(config: Config) {
         appointmentRoutes(config)
         profileRoutes(config)
         notificationRoutes(config)
+        logRoutes()
     }
 }
 
@@ -75,6 +77,7 @@ private fun Route.authRoutes(config: Config) {
     post("/auth/registro") {
         val body = call.receive<RegistroRequest>()
         val correo = body.correo.trim().lowercase()
+        call.identificarUsuario(correo)
         when {
             body.nombreCompleto.isBlank() -> throw badRequest("Escribe tu nombre completo.")
             !EMAIL_REGEX.matches(correo) -> throw badRequest("Correo electrónico inválido.")
@@ -98,12 +101,14 @@ private fun Route.authRoutes(config: Config) {
             throw error
         }
         val usuario = Repository.usuarioPorId(id) ?: throw ApiException(HttpStatusCode.InternalServerError, "No se pudo crear la cuenta.")
+        call.registrarAccion("Se registró la cuenta de cliente de ${usuario.nombreCompleto}")
         call.respond(AuthResponse(Tokens.issue(id, config.tokenSecret), usuario.toDto()))
     }
 
     post("/auth/login") {
         val body = call.receive<LoginRequest>()
         val correo = body.correo.trim().lowercase()
+        call.identificarUsuario(correo)
         val usuario = Repository.usuarioPorCorreo(correo)
             ?: throw unauthorized("El correo o la contraseña son incorrectos.")
         if (!usuario.activo) throw ApiException(HttpStatusCode.Forbidden, "La cuenta está desactivada. Contacta al administrador.")
@@ -116,6 +121,7 @@ private fun Route.authRoutes(config: Config) {
     post("/auth/recuperar") {
         val body = call.receive<RecuperarRequest>()
         val correo = body.correo.trim().lowercase()
+        call.identificarUsuario(correo)
         if (!EMAIL_REGEX.matches(correo)) throw badRequest("Correo electrónico inválido.")
         val usuario = Repository.usuarioPorCorreo(correo)
         // La respuesta es la misma exista o no la cuenta, para no revelar qué correos están registrados.
@@ -131,6 +137,7 @@ private fun Route.authRoutes(config: Config) {
     post("/auth/restablecer") {
         val body = call.receive<RestablecerRequest>()
         val correo = body.correo.trim().lowercase()
+        call.identificarUsuario(correo)
         if (body.nuevaPassword.length < 6) throw badRequest("La contraseña debe tener al menos 6 caracteres.")
         val invalido = badRequest("El código es incorrecto o ya venció. Solicita uno nuevo.")
         val usuario = Repository.usuarioPorCorreo(correo) ?: throw invalido
@@ -311,6 +318,10 @@ private fun Route.appointmentRoutes(config: Config) {
             horaFinNueva = LocalTime.parse(slot.horaFin)
         )
         val creada = Repository.citaPorId(citaId)!!
+        call.registrarAccion(
+            "Se agregó la cita #$citaId de ${creada.nombreServicio} con ${creada.barberoNombre} " +
+                "para el ${creada.fecha} a las ${creada.horaInicio}"
+        )
         notificar(
             user.id, citaId, "CONFIRMACION", "Cita confirmada",
             "${creada.nombreServicio} con ${creada.barberoNombre} el ${creada.fecha} a las ${creada.horaInicio}."
@@ -333,6 +344,13 @@ private fun Route.appointmentRoutes(config: Config) {
         if (cita.estado in ESTADOS_FINALES) throw conflict("La cita ya está ${cita.estado.lowercase()}.")
 
         Repository.actualizarEstado(cita.id, estado)
+        call.registrarAccion(
+            when (estado) {
+                "CANCELADA" -> "Se canceló la cita #${cita.id}"
+                "COMPLETADA" -> "Se marcó como completada la cita #${cita.id}"
+                else -> "Se confirmó la cita #${cita.id}"
+            }
+        )
         Repository.insertarHistorial(
             citaId = cita.id,
             cambiadoPor = user.id,
@@ -376,6 +394,7 @@ private fun Route.appointmentRoutes(config: Config) {
             ?: throw conflict("Ese horario ya no está disponible. Elige otro turno.")
 
         Repository.reprogramarCita(cita.id, fecha, LocalTime.parse(slot.horaInicio), LocalTime.parse(slot.horaFin))
+        call.registrarAccion("Se reprogramó la cita #${cita.id} para el $fecha a las ${slot.horaInicio}")
         Repository.insertarHistorial(
             citaId = cita.id,
             cambiadoPor = user.id,
@@ -440,5 +459,20 @@ private fun Route.profileRoutes(config: Config) {
     get("/usuarios/perfil/historial") {
         val user = call.requireUser(config)
         call.respond(Repository.historialDeCliente(user.id))
+    }
+}
+
+// ---------------------------------------------------------------- registro de actividad
+
+private val RESULTADOS_LOG = setOf("OK", "ERROR", "PASS", "FAIL", "SKIP", "INFO")
+
+/** La app y las pruebas de interfaz envían aquí sus eventos para que queden en el registro único. */
+private fun Route.logRoutes() {
+    post("/registro") {
+        val body = call.receive<RegistroLogRequest>()
+        if (body.evento.isBlank()) throw badRequest("Falta el evento a registrar.")
+        val resultado = body.resultado.trim().uppercase().takeIf { it in RESULTADOS_LOG } ?: "INFO"
+        ActivityLog.registrar("app", body.componente.ifBlank { "APP" }, body.evento, resultado, body.detalle)
+        call.respond(MensajeResponse("Registrado."))
     }
 }

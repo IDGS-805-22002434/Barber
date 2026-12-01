@@ -1,0 +1,65 @@
+2026-11-30T15:19:59.342Z|app|ActivityLoggerTest|un INSERT de Room se resume con la tabla|PASS|113.0
+2026-11-30T15:19:59.342Z|app|ActivityLoggerTest|las lecturas y las tablas internas de Room no se registran|PASS|0.0
+2026-11-30T15:19:59.342Z|app|ActivityLoggerTest|un UPDATE y un DELETE se resumen sin guardar valores|PASS|1.0
+2026-11-30T15:19:59.471Z|app|BarberRepositoryTest|guardar un barbero nuevo lo inserta y asocia sus especialidades|PASS|152.0
+2026-11-30T15:19:59.471Z|app|BarberRepositoryTest|el cliente solo ve barberos activos con sus especialidades|PASS|14.0
+2026-11-30T15:19:59.471Z|app|BarberRepositoryTest|guardar un barbero existente lo actualiza sin duplicar y reemplaza especialidades|PASS|4.0
+2026-11-30T15:19:59.643Z|app|CatalogTest|price formatea centavos como pesos|PASS|17.0
+2026-11-30T15:19:59.643Z|app|CatalogTest|parsePrice rechaza valores invalidos|PASS|4.0
+2026-11-30T15:19:59.643Z|app|CatalogTest|ServiceCategory recupera la categoria desde el nombre guardado|PASS|5.0
+2026-11-30T15:19:59.643Z|app|CatalogTest|parsePrice convierte pesos a centavos|PASS|0.0
+2026-11-30T15:19:59.672Z|app|ExampleUnitTest|addition_isCorrect|PASS|0.0
+2026-11-30T15:19:59.678Z|app|ReminderAndRecoveryPolicyTest|hash_dependeDelCodigoYDelCorreo|PASS|22.0
+2026-11-30T15:19:59.678Z|app|ReminderAndRecoveryPolicyTest|citaDeMananaEnLaTarde_soloTieneRecordatorioDeUnaHora|PASS|2.0
+2026-11-30T15:19:59.678Z|app|ReminderAndRecoveryPolicyTest|citaEnMenosDeUnaHora_noTieneRecordatorios|PASS|0.0
+2026-11-30T15:19:59.678Z|app|ReminderAndRecoveryPolicyTest|citaLejana_tieneRecordatorioDeUnDiaYDeUnaHora|PASS|1.0
+2026-11-30T15:19:59.678Z|app|ReminderAndRecoveryPolicyTest|codigo_venceALos15Minutos|PASS|0.0
+2026-11-30T15:19:59.678Z|app|ReminderAndRecoveryPolicyTest|codigo_tieneSeisDigitos|PASS|13.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|hoy solo se ofrecen horarios posteriores a la hora actual|PASS|5.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|horario por defecto es lunes a sabado de 10 a 19 en citas de 30 minutos|PASS|0.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|politica de cambios exige 2 horas de anticipacion al cliente|PASS|2.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|la ultima cita debe terminar antes del cierre|PASS|1.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|solo las citas confirmadas se pueden cambiar|PASS|0.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|dia de la semana y suma de dias|PASS|1.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|el horario guardado del barbero reemplaza al de por defecto|PASS|1.0
+2026-11-30T15:19:59.721Z|app|SchedulingTest|no se ofrecen horarios ocupados ni bloqueados|PASS|2.0
+2026-11-30T15:19:59.736Z|app|ServiceRepositoryTest|guardar un servicio nuevo lo inserta en el catalogo|PASS|4.0
+2026-11-30T15:19:59.736Z|app|ServiceRepositoryTest|setActive desactiva sin borrar el servicio|PASS|3.0
+2026-11-30T15:19:59.736Z|app|ServiceRepositoryTest|guardar un servicio existente lo actualiza sin duplicar|PASS|2.0
+2026-11-30T15:20:39.848Z|servidor|ActivityLogTest|registrar agrega una linea al archivo configurado|PASS|84.0
+2026-11-30T15:20:39.848Z|servidor|ActivityLogTest|limpiar quita el separador y los saltos de linea|PASS|1.0
+2026-11-30T15:20:39.848Z|servidor|ActivityLogTest|la linea tiene seis campos con marca de tiempo UTC|PASS|3.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|calcula el fin de turno a partir de la duracion|PASS|2.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|el dia de la semana sigue la convencion de android|PASS|1.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|los slots ocupados por citas desaparecen|PASS|6.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|sin horario no hay disponibilidad|PASS|0.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|buscarSlot exige la misma hora de inicio|PASS|1.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|los bloqueos completos del dia anulan todo|PASS|2.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|genera turnos completos del horario|PASS|1.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|no ofrece turnos ya pasados cuando es hoy|PASS|1.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|un bloqueo parcial solo quita lo solapado|PASS|1.0
+2026-11-30T15:20:39.953Z|servidor|AvailabilityTest|detecta citas en el pasado|PASS|1.0
+2026-11-30T15:20:39.975Z|servidor|SecurityTest|el divisor del script SQL respeta comentarios y comillas|PASS|22.0
+2026-11-30T15:20:39.975Z|servidor|SecurityTest|el formato del hash es compatible con la app Android|PASS|302.0
+2026-11-30T15:20:39.975Z|servidor|SecurityTest|el hash es distinto por password y verifica correctamente|PASS|699.0
+2026-11-30T15:20:39.975Z|servidor|SecurityTest|el token rechaza otra clave, basura y expiracion|PASS|17.0
+2026-11-30T15:20:39.975Z|servidor|SecurityTest|el token se emite y se verifica|PASS|0.0
+2026-11-30T15:20:39.975Z|pruebas|RESUMEN|JUnit: 46 casos, 46 PASS, 0 FAIL|PASS|1.513 s
+2026-11-30T15:44:57.806Z|servidor|SISTEMA|Se inició el servidor en el puerto 8080|OK|Registro en C:\Practica\Barber-main\docs\logs\registro_completo.txt
+2026-11-30T15:47:44.665Z|servidor|API|Intento fallido de inicio de sesión (usuario: eduardotovar2235@gmail.com)|ERROR|El correo o la contraseña son incorrectos. (HTTP 401, 281.4 ms)
+2026-11-30T15:47:46.572Z|app|SESION|Inició sesión el usuario eduardotovar2235@gmail.com|OK|
+2026-11-30T15:47:47.021Z|app|NAVEGACION|Abrió la pantalla Inicio (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:06.787Z|app|NAVEGACION|Abrió la pantalla Citas (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:08.633Z|app|NAVEGACION|Abrió la pantalla Agendar cita (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:26.295Z|app|BD|Se agregó una cita (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:26.323Z|app|BD|Se agregó una notificación (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:26.483Z|app|BD|Se actualizó una notificación (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:26.606Z|app|NAVEGACION|Abrió la pantalla Comprobante de la cita (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:48:28.034Z|app|NAVEGACION|Abrió la pantalla Citas (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:49:16.742Z|app|NAVEGACION|Abrió la pantalla Inicio (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:49:21.016Z|app|SESION|Cerró sesión el usuario eduardotovar2235@gmail.com|OK|
+2026-11-30T15:49:21.047Z|app|BD|Se actualizó un dispositivo registrado (usuario: eduardotovar2235@gmail.com)|OK|
+2026-11-30T15:52:36.346Z|servidor|API|Intento fallido de inicio de sesión (usuario: edaurdotovar2235@gmail.com)|ERROR|El correo o la contraseña son incorrectos. (HTTP 401, 5.8 ms)
+2026-11-30T15:52:36.384Z|app|SESION|Intento fallido de inicio de sesión del usuario edaurdotovar2235@gmail.com|ERROR|Credenciales inválidas
+2026-11-30T15:52:52.492Z|servidor|API|Intento fallido de inicio de sesión (usuario: eduardotovar2235@gmail.com)|ERROR|El correo o la contraseña son incorrectos. (HTTP 401, 9.0 ms)
+2026-11-30T15:52:53.997Z|app|SESION|Intento fallido de inicio de sesión del usuario eduardotovar2235@gmail.com|ERROR|Credenciales inválidas

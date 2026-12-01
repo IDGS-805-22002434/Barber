@@ -124,3 +124,11 @@ data class RestablecerRequest(val correo: String, val codigo: String, val nuevaP
 
 @JsonClass(generateAdapter = true)
 data class DispositivoRequest(val tokenFcm: String)
+
+@JsonClass(generateAdapter = true)
+data class RegistroLogRequest(
+    val componente: String,
+    val evento: String,
+    val resultado: String,
+    val detalle: String
+)
